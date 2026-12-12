@@ -27,7 +27,7 @@ function ModeloCard({ modelo }) {
           target="_blank"
           rel="noreferrer"
           className="modelo-cta"
-          aria-label={`Reservar el ${modelo.nombre} por WhatsApp`}
+          aria-label={`Reservar el ${modelo.nombre} en tuboc.shop`}
         >
           <ShoppingBag size={16} aria-hidden="true" /> Reservar el {modelo.nombre.split(' ').at(-1)}
         </a>

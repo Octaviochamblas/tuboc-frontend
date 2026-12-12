@@ -3,8 +3,8 @@ import { CreditCard, ShieldCheck, Truck } from 'lucide-react';
 import './TrustSection.css';
 
 const pasos = [
-  { titulo: 'Reservas', texto: 'Escríbenos por WhatsApp con el modelo que quieres.' },
-  { titulo: 'Te confirmamos', texto: 'Precio, fecha estimada de entrega y forma de pago, antes de que pagues.' },
+  { titulo: 'Eliges', texto: 'Entra a tuboc.shop y escoge tu modelo.' },
+  { titulo: 'Pagas', texto: 'En línea, en la misma tienda.' },
   { titulo: 'Te llega', texto: 'Despacho a todo Chile.' },
 ];
 
@@ -17,12 +17,12 @@ const trustItems = [
   {
     icon: <Truck size={24} />,
     title: 'Envíos a Chile',
-    detail: 'Despacho coordinado según ciudad y disponibilidad.',
+    detail: 'Despacho según ciudad y disponibilidad.',
   },
   {
     icon: <CreditCard size={24} />,
-    title: 'Pago coordinado',
-    detail: 'Transferencia bancaria o compra directa según modalidad disponible.',
+    title: 'Pago en línea',
+    detail: 'La compra se paga en tuboc.shop.',
   },
 ];
 
