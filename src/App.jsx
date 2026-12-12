@@ -1,6 +1,7 @@
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import VideoIntroSection from './components/VideoIntroSection';
+import ModelosSection from './components/ModelosSection';
 import PocTeaserSection from './components/PocTeaserSection';
 import FAQSection from './components/FAQSection';
 import CTASection from './components/CTASection';
@@ -27,6 +28,7 @@ function App() {
           <VideoIntroSection />
           <HeroSection />
         </div>
+        <ModelosSection />
         <PocTeaserSection />
         <TrustSection />
         <FAQSection />
