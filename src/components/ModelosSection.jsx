@@ -18,11 +18,15 @@ function ModeloCard({ modelo }) {
         </picture>
         {modelo.modelo3d && <Visor3D src={modelo.modelo3d} alt={`${alt}, vista 3D giratoria`} orientacion={modelo.orientacion} />}
         {modelo.referencial && <span className="modelo-nota">Imagen referencial</span>}
+        {modelo.medidas && (
+          <p className="modelo-medidas">
+            <span>Largo {modelo.medidas.largo} mm</span>
+            <span>Diámetro {modelo.medidas.diametro} mm</span>
+          </p>
+        )}
       </div>
       <div className="modelo-info">
-        <span className="modelo-coleccion">{modelo.coleccion}</span>
         <h3>{modelo.nombre}</h3>
-        {modelo.medidas && <p className="modelo-medidas">{modelo.medidas}</p>}
         <span className="modelo-estado">Próximamente</span>
         <a
           href={AVISAME}

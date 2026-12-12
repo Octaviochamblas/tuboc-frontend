@@ -62,7 +62,7 @@ export default function BocTransformacion() {
         <picture>
           <source srcSet={avif} type="image/avif" />
           <source srcSet={webp} type="image/webp" />
-          <img src={jpg} alt="BOC Verde, bong portátil con la boca superior abierta. Imagen referencial" />
+          <img src={jpg} alt="BOC Esmeralda, bong portátil con la boca superior abierta. Imagen referencial" />
         </picture>
         <Avisame />
       </section>

@@ -15,7 +15,7 @@ const campanas = [
     resumen: 'El bong portátil al que puedes ponerle hielo.',
     enlace: '/',
     imagen: { avif: bocAvif, webp: bocWebp, jpg: bocJpg },
-    alt: 'BOC Verde de TUBOC, imagen referencial',
+    alt: 'BOC Esmeralda de TUBOC, imagen referencial',
   },
   {
     nombre: 'POC',
