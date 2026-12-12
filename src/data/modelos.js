@@ -28,7 +28,7 @@ export const modelos = [
     color: 'Verde',
     medidas: null,
     ...archivos('modelo-verde'),
-    orientacion: '0deg 0deg 0deg',
+    orientacion: '0deg 0deg -25deg', // de frente la U del tubo se ve de canto
     referencial: true,
     enlace: 'https://tuboc.shop/products/poc-verde',
   },
