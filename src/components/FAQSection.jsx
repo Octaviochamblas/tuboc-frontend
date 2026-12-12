@@ -9,7 +9,7 @@ const faqs = [
   { question: '¿Cómo reservo?', answer: 'Toca «Reservar mi BOC»: vas a tuboc.shop, eliges tu modelo y pagas en línea.' },
   { question: '¿Cuándo llega?', answer: 'Estamos en preventa: si necesitas la fecha estimada, pregúntanos por WhatsApp antes de comprar. El plazo final depende de la ciudad de destino y del servicio de transporte.' },
   { question: '¿Cómo se paga?', answer: 'En línea, en tuboc.shop, al finalizar tu compra.' },
-  { question: '¿Qué incluye?', answer: 'Tu BOC de vidrio borosilicato y una carcasa protectora para guardarlo y transportarlo.' },
+  { question: '¿Qué incluye?', answer: 'Tu BOC de vidrio borosilicato y un estuche con cierre para guardarlo y transportarlo.' },
   { question: '¿Se le puede poner hielo?', answer: 'Sí, por la boca superior, que va abierta.' },
   { question: '¿Hacen envíos a regiones?', answer: 'Sí. Realizamos envíos a todo Chile. El costo de despacho se muestra en tuboc.shop antes de pagar.' },
   { question: '¿Es para mayores de 18 años?', answer: 'Sí. Los productos TUBOC son de venta exclusiva para mayores de 18 años y están dirigidos únicamente a personas adultas.' },

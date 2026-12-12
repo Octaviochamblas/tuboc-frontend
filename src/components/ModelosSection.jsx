@@ -3,6 +3,7 @@ import { ShoppingBag } from 'lucide-react';
 import { modelos } from '../data/modelos';
 import { reservar, GARANTIAS } from '../data/avisame';
 import Visor3D from './Visor3D';
+import FotoBoc from './FotoBoc';
 import './ModelosSection.css';
 
 function ModeloCard({ modelo }) {
@@ -27,7 +28,7 @@ function ModeloCard({ modelo }) {
           target="_blank"
           rel="noreferrer"
           className="modelo-cta"
-          aria-label={`Reservar el ${modelo.nombre} en tuboc.shop`}
+          aria-label={`Reservar el ${modelo.nombre} por WhatsApp`}
         >
           <ShoppingBag size={16} aria-hidden="true" /> Reservar el {modelo.nombre.split(' ').at(-1)}
         </a>
@@ -46,6 +47,13 @@ export default function ModelosSection() {
           <h2 id="modelos-title">¿Carbono o Esmeralda?</h2>
           <p>Los dos se cargan con hielo. {GARANTIAS}.</p>
         </div>
+
+        <FotoBoc
+          className="modelos-juntas"
+          nombre="juntas"
+          alt="Los dos BOC de pie, uno junto al otro: el Carbono es más alto que el Esmeralda"
+          pie={modelos.map((m) => `${m.nombre.split(' ').at(-1)} ${m.medidas.largo} mm`).join(' · ')}
+        />
 
         <ul className="modelos-grid">
           {modelos.map((modelo, index) => (

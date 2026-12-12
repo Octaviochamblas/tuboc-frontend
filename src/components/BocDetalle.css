@@ -42,35 +42,79 @@
   font-size: 0.95rem;
 }
 
-.boc-carcasa {
+/* Fotos reales: 4:5, con su fondo claro, en marco redondeado. */
+.foto-boc figcaption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.foto-boc img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.boc-mano {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  max-width: 720px;
+  margin: 28px auto 0;
+}
+
+.boc-estuche {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 48px;
   align-items: center;
 }
 
-.boc-carcasa figure img {
-  display: block;
+.boc-estuche-fotos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 24px;
+  max-width: 420px;
+  justify-self: center;
 }
 
-.boc-carcasa figcaption {
-  margin-top: 8px;
-  font-size: 0.75rem;
-  color: var(--palette-mist);
-  text-align: right;
+.boc-estuche-fotos > :first-child {
+  grid-column: 1 / -1;
 }
 
-.boc-carcasa h2 {
+.boc-estuche h2 {
   margin-bottom: 16px;
   text-align: left;
 }
 
-.boc-carcasa p {
+.boc-estuche p {
   color: var(--palette-mist);
+}
+
+/* Tira que se desliza con el dedo; en pantallas anchas caben las cuatro. */
+.boc-tira {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(72%, 280px);
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+  list-style: none;
+}
+
+.boc-tira li {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 901px) {
+  .boc-tira {
+    grid-auto-columns: calc((100% - 42px) / 4);
+  }
 }
 
 .boc-puntos {
@@ -151,12 +195,12 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .boc-carcasa {
+  .boc-estuche {
     grid-template-columns: 1fr;
     gap: 28px;
   }
 
-  .boc-carcasa h2 {
+  .boc-estuche h2 {
     text-align: center;
   }
 }

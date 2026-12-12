@@ -161,3 +161,8 @@
     display: none;
   }
 }
+
+.modelos-juntas {
+  max-width: 420px;
+  margin: 0 auto 32px;
+}
