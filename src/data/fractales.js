@@ -1,16 +1,15 @@
-/* Transiciones del visor 3D: cada src/assets/optimized/fractal-*.mp4 entra al sorteo.
-   Solo se descarga el que sale. */
+/* Fondos del visor 3D: cada src/assets/optimized/fractal-*.mp4 entra al sorteo.
+   Se descargan a medida que salen. */
 export const fractales = Object.values(
   import.meta.glob('../assets/optimized/fractal-*.mp4', { eager: true, import: 'default' }),
 );
 
-let ultimo = -1;
+let bolsa = [];
+let ultimo;
 
-/* Uno al azar, nunca el mismo dos veces seguidas. */
+/* Al azar, sin repetir hasta que hayan salido los demás. */
 export function siguienteFractal() {
-  const primera = ultimo < 0;
-  let i = Math.floor(Math.random() * (fractales.length - (primera ? 0 : 1)));
-  if (!primera && i >= ultimo) i += 1;
-  ultimo = i;
-  return fractales[i];
+  if (!bolsa.length) bolsa = fractales.filter((f) => f !== ultimo);
+  [ultimo] = bolsa.splice(Math.floor(Math.random() * bolsa.length), 1);
+  return ultimo;
 }

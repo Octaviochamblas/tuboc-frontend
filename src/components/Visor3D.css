@@ -9,6 +9,7 @@
   background: radial-gradient(circle, var(--palette-cobalt), var(--palette-navy) 40%, var(--palette-ink) 80%);
 }
 
+.visor-fondo,
 .visor-fractal,
 .visor-modelo {
   position: absolute;
@@ -19,16 +20,30 @@
 
 /* Oculto en reposo (fondo neutro); aparece mientras se presiona.
    Con "reducir movimiento" no hay video (ver Visor3D.jsx). */
-.visor-fractal {
-  object-fit: cover;
+.visor-fondo {
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.5s var(--ease-premium);
 }
 
-.visor--tocando .visor-fractal {
+.visor--tocando .visor-fondo {
   opacity: 0.8;
   transition-duration: 0.2s;
+}
+
+/* Cambio de animación: la que sale se abre y gira mientras la nueva se enrosca. */
+.visor-fractal {
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.4) rotate(14deg);
+  filter: blur(10px);
+  transition: opacity 1.2s ease-in-out, transform 1.2s var(--ease-premium), filter 1.2s ease-in-out;
+}
+
+.visor-fractal.activa {
+  opacity: 1;
+  transform: none;
+  filter: none;
 }
 
 /* La pipa sale del túnel girando y con el color corrido. */
