@@ -39,16 +39,16 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  transition: border-color 0.3s ease, transform 0.3s var(--ease-premium);
+  transition: border-color 0.3s ease;
 }
 
 .modelo-card:hover,
-.modelo-card:focus-visible {
+.modelo-card:focus-within {
   border-color: var(--accent);
-  transform: translateY(-4px);
 }
 
-.modelo-card:focus-visible {
+.modelo-cta:focus-visible,
+.modelo-3d:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -74,9 +74,28 @@
 .modelo-nota {
   position: absolute;
   right: 12px;
-  bottom: 10px;
+  top: 10px;
+  pointer-events: none;
   color: var(--palette-mist);
   font-size: 0.75rem;
+}
+
+/* Sobre el escenario oscuro en ambos temas: colores fijos. */
+.modelo-3d {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--palette-glacier);
+  background: var(--palette-ink);
+  color: var(--palette-white);
+  font: 600 0.85rem var(--font-body);
+  cursor: pointer;
 }
 
 .modelo-info {
@@ -119,11 +138,5 @@
 @media (max-width: 640px) {
   .modelos-section {
     padding: 70px 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .modelo-card {
-    transition: none;
   }
 }

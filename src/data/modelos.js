@@ -1,10 +1,14 @@
-/* Lista única de modelos. Para sumar uno: dejar sus fotos en
-   src/assets/optimized/modelo-<color>.{avif,webp,jpg} y agregar un elemento.
+/* Lista única de modelos. Para sumar uno: dejar sus archivos en
+   src/assets/optimized/modelo-<color>.{avif,webp,jpg,glb} y agregar un elemento
+   (sin .glb, la tarjeta no ofrece 3D).
    medidas: null hasta confirmarlas (no se muestran). Sin precios. */
-const fotos = import.meta.glob('../assets/optimized/modelo-*', { eager: true, import: 'default' });
+const fotos = import.meta.glob('../assets/optimized/modelo-*.{avif,webp,jpg}', { eager: true, import: 'default' });
+const glbs = import.meta.glob('../assets/optimized/modelo-*.glb', { eager: true, query: '?url', import: 'default' });
 
-const imagen = (base) =>
-  Object.fromEntries(['avif', 'webp', 'jpg'].map((ext) => [ext, fotos[`../assets/optimized/${base}.${ext}`]]));
+const archivos = (base) => ({
+  imagen: Object.fromEntries(['avif', 'webp', 'jpg'].map((ext) => [ext, fotos[`../assets/optimized/${base}.${ext}`]])),
+  modelo3d: glbs[`../assets/optimized/${base}.glb`],
+});
 
 export const modelos = [
   {
@@ -12,7 +16,7 @@ export const modelos = [
     coleccion: 'Colección Carbón',
     color: 'Negro',
     medidas: null,
-    imagen: imagen('modelo-negra'),
+    ...archivos('modelo-negra'),
     referencial: true,
     enlace: 'https://tuboc.shop/products/poc-negra',
   },
@@ -21,7 +25,7 @@ export const modelos = [
     coleccion: 'Colección Esmeralda',
     color: 'Verde',
     medidas: null,
-    imagen: imagen('modelo-verde'),
+    ...archivos('modelo-verde'),
     referencial: true,
     enlace: 'https://tuboc.shop/products/poc-verde',
   },

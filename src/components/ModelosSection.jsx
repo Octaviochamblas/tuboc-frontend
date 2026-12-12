@@ -1,7 +1,54 @@
+import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Rotate3d, X } from 'lucide-react';
 import { modelos } from '../data/modelos';
+import Visor3D from './Visor3D';
 import './ModelosSection.css';
+
+function ModeloCard({ modelo }) {
+  const [ver3d, setVer3d] = useState(false);
+  const alt = `${modelo.nombre}, pipa de agua portátil color ${modelo.color.toLowerCase()}`;
+
+  return (
+    <article className="glass-card modelo-card">
+      <div className="modelo-media">
+        <picture>
+          <source srcSet={modelo.imagen.avif} type="image/avif" />
+          <source srcSet={modelo.imagen.webp} type="image/webp" />
+          <img src={modelo.imagen.jpg} alt={alt} loading="lazy" decoding="async" />
+        </picture>
+        {ver3d && <Visor3D src={modelo.modelo3d} alt={`${alt}, vista 3D giratoria`} />}
+        {modelo.referencial && <span className="modelo-nota">Imagen referencial</span>}
+        {modelo.modelo3d && (
+          <button
+            type="button"
+            className="modelo-3d"
+            onClick={() => setVer3d(!ver3d)}
+            aria-pressed={ver3d}
+            aria-label={ver3d ? `Cerrar el 3D de ${modelo.nombre}` : `Ver ${modelo.nombre} en 3D`}
+          >
+            {ver3d ? <X size={16} aria-hidden="true" /> : <Rotate3d size={16} aria-hidden="true" />}
+            {ver3d ? 'Cerrar 3D' : 'Ver en 3D'}
+          </button>
+        )}
+      </div>
+      <div className="modelo-info">
+        <span className="modelo-coleccion">{modelo.coleccion}</span>
+        <h3>{modelo.nombre}</h3>
+        {modelo.medidas && <p className="modelo-medidas">{modelo.medidas}</p>}
+        <a
+          href={modelo.enlace}
+          target="_blank"
+          rel="noreferrer"
+          className="modelo-cta"
+          aria-label={`Comprar ${modelo.nombre} en tuboc.shop`}
+        >
+          Comprar <ArrowRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+    </article>
+  );
+}
 
 export default function ModelosSection() {
   const reduceMotion = useReducedMotion();
@@ -24,29 +71,7 @@ export default function ModelosSection() {
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: index * 0.08 }}
             >
-              <a href={modelo.enlace} target="_blank" rel="noreferrer" className="glass-card modelo-card">
-                <div className="modelo-media">
-                  <picture>
-                    <source srcSet={modelo.imagen.avif} type="image/avif" />
-                    <source srcSet={modelo.imagen.webp} type="image/webp" />
-                    <img
-                      src={modelo.imagen.jpg}
-                      alt={`${modelo.nombre}, pipa de agua portátil color ${modelo.color.toLowerCase()}`}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </picture>
-                  {modelo.referencial && <span className="modelo-nota">Imagen referencial</span>}
-                </div>
-                <div className="modelo-info">
-                  <span className="modelo-coleccion">{modelo.coleccion}</span>
-                  <h3>{modelo.nombre}</h3>
-                  {modelo.medidas && <p className="modelo-medidas">{modelo.medidas}</p>}
-                  <span className="modelo-cta">
-                    Comprar <ArrowRight size={16} aria-hidden="true" />
-                  </span>
-                </div>
-              </a>
+              <ModeloCard modelo={modelo} />
             </motion.li>
           ))}
         </ul>
