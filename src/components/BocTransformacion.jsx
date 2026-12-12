@@ -5,7 +5,7 @@ import { AVISAME } from '../data/avisame';
 import avif from '../assets/optimized/modelo-verde.avif';
 import webp from '../assets/optimized/modelo-verde.webp';
 import jpg from '../assets/optimized/modelo-verde.jpg';
-import { textoEn } from './bocProgreso';
+import { estadoEn, textoEn } from './bocProgreso';
 import './BocTransformacion.css';
 
 function Avisame() {
@@ -14,6 +14,11 @@ function Avisame() {
       <BellRing size={18} aria-hidden="true" /> Avísame
     </a>
   );
+}
+
+/* El fondo de la página pasa de azul a verde junto con la pipa. */
+function teñir(verde) {
+  document.documentElement.style.setProperty('--verde', `${Math.round(verde * 100)}%`);
 }
 
 /* Portada: al bajar, la POC se abre y queda convertida en BOC. Con "reducir
@@ -30,8 +35,15 @@ export default function BocTransformacion() {
 
   useMotionValueEvent(scrollYProgress, 'change', (p) => {
     setTexto(textoEn(p));
+    teñir(estadoEn(p).cambio);
     escena.current?.poner(p);
   });
+
+  // Al cargar (o recargar a media página) y con la foto fija, que ya muestra la verde.
+  useEffect(() => {
+    teñir(fija ? 1 : estadoEn(scrollYProgress.get()).cambio);
+    return () => teñir(0);
+  }, [fija, scrollYProgress]);
 
   useEffect(() => {
     if (reduceMotion) return undefined;

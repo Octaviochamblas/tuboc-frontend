@@ -11,11 +11,20 @@
   --palette-navy:    #21284F;
   --palette-cobalt:  #263689;
   --palette-glacier: #6997CF;
+  /* Verdes del vidrio de la BOC Esmeralda (solo fondos) */
+  --palette-emerald: #0F5240;
+  --palette-pine:    #123027;
+
+  /* Fondos de marca: azules que pasan a verde cuando en la portada aparece la
+     BOC verde. BocTransformacion fija --verde (0% a 100%) según el scroll. */
+  --verde: 0%;
+  --fondo-foco:  color-mix(in srgb, var(--palette-emerald) var(--verde), var(--palette-cobalt));
+  --fondo-marca: color-mix(in srgb, var(--palette-pine) var(--verde), var(--palette-navy));
 
   /* ─── Tokens semánticos · tema OSCURO (defecto) ─── */
   /* Cada token tiene UN rol. No usar la paleta raw directamente en componentes. */
   --bg:          var(--palette-ink);      /* lienzo de página                  */
-  --surface:     var(--palette-navy);     /* cards, glass, secciones elevadas  */
+  --surface:     var(--fondo-marca);     /* cards, glass, secciones elevadas  */
   --interactive: var(--palette-cobalt);   /* SOLO botones y CTA                */
   --accent:      var(--palette-glacier);  /* luz del vidrio: glow, links, hover*/
   --text:        var(--palette-white);    /* texto principal                   */
@@ -51,7 +60,7 @@
   --nav-btn-hover: var(--palette-white);
 
   /* ─── Hero ─── */
-  --hero-gradient:       rgba(33, 40, 79, 0.4);
+  --hero-gradient:       color-mix(in srgb, var(--fondo-marca) 40%, transparent);
   --title-accent:        var(--accent);
   --hero-card-bg:        var(--glass-card-bg);
   --hero-card-text:      var(--text);
@@ -83,7 +92,7 @@
   --case-point-hover:   rgba(255, 255, 255, 0.1);
 
   /* ─── CTA ─── */
-  --cta-bg:        linear-gradient(135deg, var(--palette-ink) 0%, rgba(33, 40, 79, 0.4) 100%);
+  --cta-bg:        linear-gradient(135deg, var(--palette-ink) 0%, color-mix(in srgb, var(--fondo-marca) 40%, transparent) 100%);
   --cta-box-bg:    rgba(255, 255, 255, 0.03);
   --cta-box-text:  var(--text);
   --cta-btn-bg:    var(--accent);
@@ -109,7 +118,7 @@
 /* ─── Overrides para tema CLARO ─── */
 [data-theme="light"] {
   --bg:          var(--palette-white);
-  --surface:     var(--palette-navy);
+  --surface:     var(--fondo-marca);
   --interactive: var(--palette-cobalt);
   --accent:      var(--palette-glacier);
   --text:        var(--palette-ink);

@@ -32,22 +32,6 @@ const HIELOS = [
 const mezcla = THREE.MathUtils.lerp;
 const limitar = (t) => THREE.MathUtils.clamp(t, 0, 1);
 
-function fondo() {
-  const css = getComputedStyle(document.documentElement);
-  const lienzo = document.createElement('canvas');
-  lienzo.width = lienzo.height = 512;
-  const ctx = lienzo.getContext('2d');
-  const g = ctx.createRadialGradient(256, 256, 0, 256, 256, 360);
-  [['--palette-cobalt', 0], ['--palette-navy', 0.4], ['--palette-ink', 0.72]].forEach(([nombre, en]) => {
-    g.addColorStop(en, css.getPropertyValue(nombre).trim());
-  });
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 512, 512);
-  const textura = new THREE.CanvasTexture(lienzo);
-  textura.colorSpace = THREE.SRGBColorSpace;
-  return textura;
-}
-
 /* Cada malla con su propio material, para poder variar opacidad y color. */
 function piezas(modelo) {
   // Los .glb traen un nodo raíz (sin transformación) y las piezas cuelgan de él.
@@ -81,7 +65,7 @@ export async function crearEscena(canvas) {
   const cargador = new GLTFLoader();
   const [poc, boc] = await Promise.all([cargador.loadAsync(pocUrl), cargador.loadAsync(bocUrl)]);
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); // el fondo lo pone CSS
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 0.85;
@@ -89,7 +73,6 @@ export async function crearEscena(canvas) {
   const escena = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   escena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  escena.background = fondo();
   const camara = new THREE.PerspectiveCamera(30, 1, 1, 2000);
 
   const pipa = new THREE.Group();
@@ -175,7 +158,6 @@ export async function crearEscena(canvas) {
         o.geometry?.dispose();
         o.material?.dispose();
       });
-      escena.background.dispose();
       escena.environment.dispose();
       pmrem.dispose();
       renderer.dispose();

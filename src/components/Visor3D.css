@@ -6,7 +6,7 @@
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
-  background: radial-gradient(circle, var(--palette-cobalt), var(--palette-navy) 40%, var(--palette-ink) 80%);
+  background: radial-gradient(circle, var(--fondo-foco), var(--fondo-marca) 40%, var(--palette-ink) 80%);
   /* hasta que carga el 3D se ve la foto de la tarjeta */
   opacity: 0;
   transition: opacity 0.4s;
