@@ -2,46 +2,65 @@ import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import './Visor3D.css';
 
-/* Pipa giratoria sobre un fractal en loop: pleno al cargar, atenuado después. */
+/* Pipa giratoria. El loop de fondo se ve solo mientras se presiona el visor
+   (un dedo o más, o el clic sostenido); en reposo el fondo es neutro. */
 export default function Visor3D({ src, alt, fractal, orientacion }) {
   const ref = useRef(null);
   const reduceMotion = useReducedMotion();
   const [estado, setEstado] = useState('cargando'); // cargando | listo | error
-  const [moviendo, setMoviendo] = useState(false);
+  const [tocando, setTocando] = useState(false);
+  const dedos = useRef(new Set());
+  const soltarMouse = useRef(null);
+
+  // Touch events y no pointer events: si el dedo desplaza la página, el navegador
+  // cancela el puntero aunque el dedo siga apoyado.
+  const tocar = (e) => {
+    for (const t of e.changedTouches) dedos.current.add(t.identifier);
+    setTocando(true);
+  };
+  const levantar = (e) => {
+    for (const t of e.changedTouches) dedos.current.delete(t.identifier);
+    if (!dedos.current.size) setTocando(false);
+  };
+  // Mouse: se suelta en cualquier parte de la ventana.
+  const presionar = (e) => {
+    if (e.pointerType === 'touch' || e.button !== 0) return;
+    soltarMouse.current?.();
+    const soltar = () => {
+      ['pointerup', 'pointercancel', 'blur'].forEach((n) => window.removeEventListener(n, soltar));
+      setTocando(false);
+    };
+    ['pointerup', 'pointercancel', 'blur'].forEach((n) => window.addEventListener(n, soltar));
+    soltarMouse.current = soltar;
+    setTocando(true);
+  };
+  useEffect(() => () => soltarMouse.current?.(), []);
 
   useEffect(() => {
     const visor = ref.current;
-    const inicio = performance.now();
-    const minimo = reduceMotion ? 0 : 1200; // que la transición alcance a verse
-    let espera;
-    let reposo;
-    const listo = () => {
-      espera = setTimeout(() => setEstado('listo'), Math.max(0, minimo - (performance.now() - inicio)));
-    };
+    const listo = () => setEstado('listo');
     const fallo = () => setEstado('error');
-    const mover = (e) => {
-      if (e.detail.source !== 'user-interaction') return;
-      setMoviendo(true);
-      clearTimeout(reposo);
-      reposo = setTimeout(() => setMoviendo(false), 600);
-    };
 
     visor.addEventListener('load', listo);
     visor.addEventListener('error', fallo);
-    visor.addEventListener('camera-change', mover);
     import('@google/model-viewer').catch(fallo); // se descarga solo al pedir el 3D
 
     return () => {
       visor.removeEventListener('load', listo);
       visor.removeEventListener('error', fallo);
-      visor.removeEventListener('camera-change', mover);
-      clearTimeout(espera);
-      clearTimeout(reposo);
     };
-  }, [src, reduceMotion]);
+  }, [src]);
 
   return (
-    <div className={`visor visor--${estado}${moviendo ? ' visor--moviendo' : ''}`} data-lenis-prevent>
+    <div
+      className={`visor visor--${estado}${tocando ? ' visor--tocando' : ''}`}
+      data-lenis-prevent
+      onTouchStart={tocar}
+      onTouchEnd={levantar}
+      onTouchCancel={levantar}
+      onPointerDown={presionar}
+      onContextMenu={(e) => e.preventDefault()}
+    >
       {!reduceMotion && (
         <video className="visor-fractal" src={fractal} autoPlay muted loop playsInline aria-hidden="true" />
       )}
