@@ -49,8 +49,7 @@
   border-color: var(--accent);
 }
 
-.modelo-cta:focus-visible,
-.modelo-3d:focus-visible {
+.modelo-cta:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -80,24 +79,6 @@
   pointer-events: none;
   color: var(--palette-mist);
   font-size: 0.75rem;
-}
-
-/* Sobre el escenario oscuro en ambos temas: colores fijos. */
-.modelo-3d {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 999px;
-  border: 1px solid var(--palette-glacier);
-  background: var(--palette-ink);
-  color: var(--palette-white);
-  font: 600 0.85rem var(--font-body);
-  cursor: pointer;
 }
 
 .modelo-info {
@@ -137,8 +118,7 @@
   font-size: 0.9rem;
 }
 
-/* Móvil: las dos lado a lado para elegir sin scroll.
-   La que abre el 3D pasa a ancho completo y sube. */
+/* Móvil: las dos lado a lado para elegir sin scroll. */
 @media (max-width: 640px) {
   .modelos-section {
     padding: 128px 0 70px;
@@ -161,34 +141,8 @@
     aspect-ratio: 3 / 5;
   }
 
-  .modelo-item:has(.visor) {
-    flex-basis: 100%;
-    max-width: 420px;
-    order: -1;
-  }
-
-  .modelo-item:has(.visor) .modelo-media {
-    aspect-ratio: 4 / 5;
-  }
-
   .modelo-nota {
     font-size: 0.65rem;
-  }
-
-  .modelo-3d {
-    right: 8px;
-    bottom: 8px;
-    padding: 0 12px;
-  }
-
-  /* a media columna el botón dice solo "3D", para no tapar la pipa */
-  .modelo-item:not(:has(.visor)) :is(.modelo-3d svg, .modelo-3d-verbo) {
-    display: none;
-  }
-
-  .modelo-3d {
-    min-width: 44px;
-    justify-content: center;
   }
 
   .modelo-info {

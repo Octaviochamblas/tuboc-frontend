@@ -3,21 +3,23 @@ import { useReducedMotion } from 'framer-motion';
 import { siguienteFractal } from '../data/fractales';
 import './Visor3D.css';
 
-const CADA = 3500; // ms entre un fondo y el siguiente mientras se presiona
+const CADA = 3000; // ms entre un fondo y el siguiente mientras se presiona
 const FUNDIDO = 1300; // ms; algo más que la transición del CSS
 
-/* Pipa giratoria. El fondo se ve solo mientras se presiona el visor (un dedo o
-   más, o el clic sostenido); en reposo es neutro. Cada vez que se presiona entra
-   otra animación, y mientras se sostiene van rotando. */
-export default function Visor3D({ src, alt, fractal, orientacion }) {
+/* Pipa giratoria. En reposo el fondo parpadea cada 3 s (ver el CSS), cada vez
+   con otra animación; mientras se presiona el visor (un dedo o más, o el clic
+   sostenido) queda visible y van rotando. Hasta que carga se ve la foto. */
+export default function Visor3D({ src, alt, orientacion }) {
   const ref = useRef(null);
   const reduceMotion = useReducedMotion();
-  const [estado, setEstado] = useState('cargando'); // cargando | listo | error
+  const [listo, setListo] = useState(false);
+  // Con mouse la rueda desplaza la página en vez de acercar la pipa.
+  const [conMouse] = useState(() => matchMedia('(pointer: fine)').matches);
   const [tocando, setTocando] = useState(false);
   const dedos = useRef(new Set());
   const soltarMouse = useRef(null);
   // Dos videos apilados: se ve el activo y el otro espera con el siguiente ya cargado.
-  const [capas, setCapas] = useState([fractal, fractal]);
+  const [capas, setCapas] = useState(() => Array(2).fill(siguienteFractal()));
   const [activa, setActiva] = useState(0);
   const cambiar = () => setActiva((a) => 1 - a);
 
@@ -63,23 +65,17 @@ export default function Visor3D({ src, alt, fractal, orientacion }) {
 
   useEffect(() => {
     const visor = ref.current;
-    const listo = () => setEstado('listo');
-    const fallo = () => setEstado('error');
+    const cargado = () => setListo(true);
 
-    visor.addEventListener('load', listo);
-    visor.addEventListener('error', fallo);
-    import('@google/model-viewer').catch(fallo); // se descarga solo al pedir el 3D
+    visor.addEventListener('load', cargado);
+    import('@google/model-viewer').catch(() => {}); // si falla queda la foto
 
-    return () => {
-      visor.removeEventListener('load', listo);
-      visor.removeEventListener('error', fallo);
-    };
+    return () => visor.removeEventListener('load', cargado);
   }, [src]);
 
   return (
     <div
-      className={`visor visor--${estado}${tocando ? ' visor--tocando' : ''}`}
-      data-lenis-prevent
+      className={`visor${listo ? ' visor--listo' : ''}${tocando ? ' visor--tocando' : ''}`}
       onTouchStart={tocar}
       onTouchEnd={levantar}
       onTouchCancel={levantar}
@@ -87,7 +83,7 @@ export default function Visor3D({ src, alt, fractal, orientacion }) {
       onContextMenu={(e) => e.preventDefault()}
     >
       {!reduceMotion && (
-        <div className="visor-fondo" aria-hidden="true">
+        <div className="visor-fondo" aria-hidden="true" onAnimationIteration={cambiar}>
           {capas.map((video, i) => (
             <video key={i} className={`visor-fractal${i === activa ? ' activa' : ''}`} src={video} autoPlay muted loop playsInline />
           ))}
@@ -99,16 +95,12 @@ export default function Visor3D({ src, alt, fractal, orientacion }) {
         src={src}
         alt={alt}
         camera-controls=""
+        disable-zoom={conMouse ? '' : undefined}
         orientation={orientacion}
         camera-orbit="0deg 85deg 160%"
         max-camera-orbit="Infinity 157.5deg 200%"
         exposure="1.1"
       />
-      {estado !== 'listo' && (
-        <span className="visor-aviso" role="status">
-          {estado === 'error' ? 'No se pudo cargar el 3D.' : 'Cargando 3D…'}
-        </span>
-      )}
     </div>
   );
 }
