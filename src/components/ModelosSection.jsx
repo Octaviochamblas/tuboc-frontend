@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { BellRing } from 'lucide-react';
+import { ShoppingBag } from 'lucide-react';
 import { modelos } from '../data/modelos';
-import { AVISAME } from '../data/avisame';
+import { reservar, GARANTIAS } from '../data/avisame';
 import Visor3D from './Visor3D';
 import './ModelosSection.css';
 
@@ -21,15 +21,15 @@ function ModeloCard({ modelo }) {
       </div>
       <div className="modelo-info">
         <h3>{modelo.nombre}</h3>
-        <span className="modelo-estado">Próximamente</span>
+        <span className="modelo-estado">En preventa</span>
         <a
-          href={AVISAME}
+          href={reservar(modelo.nombre)}
           target="_blank"
           rel="noreferrer"
           className="modelo-cta"
-          aria-label={`Avísame cuando salga ${modelo.nombre}, por WhatsApp`}
+          aria-label={`Reservar el ${modelo.nombre} por WhatsApp`}
         >
-          Avísame <BellRing size={16} aria-hidden="true" />
+          <ShoppingBag size={16} aria-hidden="true" /> Reservar el {modelo.nombre.split(' ').at(-1)}
         </a>
       </div>
     </article>
@@ -43,8 +43,8 @@ export default function ModelosSection() {
     <section className="modelos-section" id="modelos" aria-labelledby="modelos-title">
       <div className="container">
         <div className="modelos-header">
-          <h2 id="modelos-title">Los primeros BOC</h2>
-          <p>Boca abierta, para ponerle hielo.</p>
+          <h2 id="modelos-title">¿Carbono o Esmeralda?</h2>
+          <p>Los dos se cargan con hielo. {GARANTIAS}.</p>
         </div>
 
         <ul className="modelos-grid">

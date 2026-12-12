@@ -1,4 +1,4 @@
-import { AVISAME } from '../data/avisame';
+import { reservar } from '../data/avisame';
 import './MobileBuyBar.css';
 
 export default function MobileBuyBar() {
@@ -6,10 +6,10 @@ export default function MobileBuyBar() {
     <div className="mobile-buy-bar">
       <div className="mobile-price">
         <span className="price-label">BOC</span>
-        <strong>Próximamente</strong>
+        <strong>En preventa</strong>
       </div>
-      <a href={AVISAME} target="_blank" rel="noreferrer" className="btn-buy-mobile">
-        Avísame
+      <a href={reservar()} target="_blank" rel="noreferrer" className="btn-buy-mobile">
+        Reservar
       </a>
     </div>
   );

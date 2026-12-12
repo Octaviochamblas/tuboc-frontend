@@ -5,13 +5,14 @@ import './FAQSection.css';
 
 const faqs = [
   { question: '¿Qué es TUBOC?', answer: 'Somos una empresa dedicada a la creación de pipas de agua orientadas a la portabilidad y discreción.' },
-  { question: '¿Qué es BOC?', answer: 'Es el nuevo modelo de pipa de agua portátil de TUBOC, con la boca superior abierta para ponerle hielo. Estará disponible próximamente.' },
-  { question: '¿Incluye envase?', answer: 'Sí. Cada pieza incluye una carcasa protectora personalizada, diseñada para facilitar el guardado, el transporte y la conservación del producto.' },
-  { question: '¿Cómo se compra?', answer: 'BOC estará disponible próximamente. Toca «Avísame» para escribirnos por WhatsApp y enterarte cuando salga.' },
-  { question: '¿Hacen envíos a regiones?', answer: 'Sí. Realizamos envíos a todo Chile, coordinando el despacho según la ciudad de destino y la disponibilidad vigente al momento de la compra. El costo de despacho será informado al momento de coordinar la compra.' },
-  { question: '¿Cuánto demora el despacho?', answer: 'El despacho se gestiona al día siguiente de confirmada la compra. Los plazos finales de entrega dependerán de la ciudad de destino y del servicio de transporte utilizado.' },
+  { question: '¿Qué es BOC?', answer: 'Es el nuevo modelo de pipa de agua portátil de TUBOC, con la boca superior abierta para ponerle hielo. Está en preventa.' },
+  { question: '¿Cómo reservo?', answer: 'Toca «Reservar mi BOC»: se abre WhatsApp con el mensaje escrito. Te confirmamos precio, fecha estimada de entrega y forma de pago.' },
+  { question: '¿Cuándo llega?', answer: 'Estamos en preventa: antes de que pagues te confirmamos la fecha estimada de entrega. El plazo final depende de la ciudad de destino y del servicio de transporte.' },
+  { question: '¿Cómo se paga?', answer: 'El pago puede realizarse mediante transferencia bancaria o compra directa, según la modalidad disponible al momento de concretar la reserva.' },
+  { question: '¿Qué incluye?', answer: 'Tu BOC de vidrio borosilicato y una carcasa protectora para guardarlo y transportarlo.' },
+  { question: '¿Se le puede poner hielo?', answer: 'Sí, por la boca superior, que va abierta.' },
+  { question: '¿Hacen envíos a regiones?', answer: 'Sí. Realizamos envíos a todo Chile. El costo de despacho se informa al coordinar la compra.' },
   { question: '¿Qué pasa si llega dañado?', answer: 'Si el producto llega dañado durante el transporte, realizaremos la reposición correspondiente previa revisión de fotografías del empaque y de la pieza recibida.' },
-  { question: '¿Cómo se paga?', answer: 'El pago puede realizarse mediante transferencia bancaria o compra directa, según la modalidad disponible al momento de concretar el pedido.' },
   { question: '¿Es para mayores de 18 años?', answer: 'Sí. Los productos TUBOC son de venta exclusiva para mayores de 18 años y están dirigidos únicamente a personas adultas.' },
 ];
 

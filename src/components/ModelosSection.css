@@ -150,6 +150,14 @@
   .modelo-cta {
     min-height: 44px;
     margin-top: auto;
-    padding: 0 18px;
+    align-self: stretch;
+    justify-content: center;
+    padding: 6px 10px;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .modelo-cta svg {
+    display: none;
   }
 }

@@ -1,7 +1,7 @@
 // Colores del vidrio de los .glb web, sacados de las fotos de las pipas reales.
 // Fija valores absolutos (se puede correr las veces que sea). Si se regenera un .glb,
 // volver a correrlo (el verde, después de vidrio-verde.cjs):
-//   node scripts/colores-vidrio.cjs src/assets/optimized/modelo-verde.glb src/assets/optimized/poc-95.glb
+//   node scripts/colores-vidrio.cjs src/assets/optimized/modelo-verde.glb
 /* global require, process, Buffer */
 const fs = require('fs');
 

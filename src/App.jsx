@@ -1,6 +1,7 @@
 import Header from './components/Header';
 import BocTransformacion from './components/BocTransformacion';
 import ModelosSection from './components/ModelosSection';
+import BocDetalle, { CierreBoc } from './components/BocDetalle';
 import FAQSection from './components/FAQSection';
 import TrustSection from './components/TrustSection';
 import Footer from './components/Footer';
@@ -20,8 +21,10 @@ function App() {
       <main>
         <BocTransformacion />
         <ModelosSection />
+        <BocDetalle />
         <TrustSection />
         <FAQSection />
+        <CierreBoc />
       </main>
       <Footer />
       <WhatsAppButton />

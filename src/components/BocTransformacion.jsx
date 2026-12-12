@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
-import { BellRing } from 'lucide-react';
-import { AVISAME } from '../data/avisame';
+import { ShoppingBag } from 'lucide-react';
+import { reservar, GARANTIAS } from '../data/avisame';
 import avif from '../assets/optimized/modelo-verde.avif';
 import webp from '../assets/optimized/modelo-verde.webp';
 import jpg from '../assets/optimized/modelo-verde.jpg';
 import { estadoEn, textoEn } from './bocProgreso';
 import './BocTransformacion.css';
 
-function Avisame() {
+function Reservar() {
   return (
-    <a href={AVISAME} target="_blank" rel="noreferrer" className="boc-avisame">
-      <BellRing size={18} aria-hidden="true" /> Avísame
+    <a href={reservar()} target="_blank" rel="noreferrer" className="boc-reservar">
+      <ShoppingBag size={18} aria-hidden="true" /> Reservar mi BOC
     </a>
   );
 }
@@ -68,15 +68,16 @@ export default function BocTransformacion() {
   if (fija) {
     return (
       <section className="boc boc--fija" id="boc" aria-labelledby="boc-title">
-        <span className="boc-kicker">Nuevo · Próximamente</span>
+        <span className="boc-kicker">Preventa abierta</span>
         <h1 id="boc-title">¿Conoces el nuevo modelo de pipa BOC?</h1>
-        <p>Boca abierta: ahora con hielo.</p>
+        <p>La pipa de bolsillo a la que le pones hielo.</p>
         <picture>
           <source srcSet={avif} type="image/avif" />
           <source srcSet={webp} type="image/webp" />
           <img src={jpg} alt="BOC Esmeralda, bong portátil con la boca superior abierta. Imagen referencial" />
         </picture>
-        <Avisame />
+        <Reservar />
+        <span className="boc-garantias">{GARANTIAS}</span>
       </section>
     );
   }
@@ -87,8 +88,10 @@ export default function BocTransformacion() {
         <canvas ref={canvas} role="img" aria-label="La pipa se abre, cambia de color y queda convertida en el bong BOC, que recibe hielo por arriba" />
 
         <div className={`boc-texto${texto === 0 ? ' activo' : ''}`}>
-          <span className="boc-kicker">Nuevo · Próximamente</span>
+          <span className="boc-kicker">Preventa abierta</span>
           <p className="boc-frase">¿Conoces el nuevo modelo de pipa BOC?</p>
+          <p>La pipa de bolsillo a la que le pones hielo.</p>
+          <Reservar />
           <span className="boc-pista">Desliza para abrirla</span>
         </div>
         <div className={`boc-texto${texto === 1 ? ' activo' : ''}`}>
@@ -96,7 +99,8 @@ export default function BocTransformacion() {
         </div>
         <div className={`boc-texto${texto === 2 ? ' activo' : ''}`}>
           <h1 id="boc-title">BOC. Ahora con hielo.</h1>
-          <Avisame />
+          <Reservar />
+          <span className="boc-garantias">{GARANTIAS}</span>
         </div>
 
         {estado !== 'listo' && <span className="boc-cargando" role="status">Cargando 3D…</span>}

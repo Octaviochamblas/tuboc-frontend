@@ -2,7 +2,7 @@
    Escenario oscuro en ambos temas: colores fijos. */
 .boc {
   position: relative;
-  height: 450vh;
+  height: 300vh;
   background: var(--palette-ink);
   color: var(--palette-white);
   text-align: center;
@@ -27,6 +27,13 @@
 
 .boc-escenario.boc--listo canvas {
   opacity: 1;
+}
+
+/* En pantallas anchas la pipa baja un poco: el título y el botón van encima. */
+@media (min-width: 769px) {
+  .boc-escenario canvas {
+    translate: 0 6vh;
+  }
 }
 
 .boc-texto {
@@ -70,7 +77,12 @@
   color: var(--palette-white);
 }
 
-.boc-avisame {
+.boc-garantias {
+  font-size: 0.75rem;
+  color: var(--palette-mist);
+}
+
+.boc-reservar {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -83,7 +95,7 @@
   text-shadow: none;
 }
 
-.boc-avisame:focus-visible {
+.boc-reservar:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }

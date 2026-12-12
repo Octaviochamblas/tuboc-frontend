@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, ShoppingBag, Sun, Moon, BellRing } from 'lucide-react';
-import { AVISAME } from '../data/avisame';
+import { Menu, X, ShoppingBag, Sun, Moon } from 'lucide-react';
+import { reservar } from '../data/avisame';
 import logoImg from '../assets/logo_v3.png';
 import './Header.css';
 
@@ -31,7 +31,7 @@ export default function Header({ theme, toggleTheme, linkBase = '' }) {
   return (
     <header className={`header ${isScrolled ? 'scrolled' : ''} ${mobileMenuOpen ? 'menu-open' : ''}`}>
       <div className="top-bar">
-        <span>Nuevo: BOC, ahora con hielo · Próximamente</span>
+        <span>Preventa abierta: BOC, ahora con hielo</span>
       </div>
       <div className="container header-container">
         <a href={linkBase || '#'} className="logo" onClick={() => setMobileMenuOpen(false)}>
@@ -53,8 +53,8 @@ export default function Header({ theme, toggleTheme, linkBase = '' }) {
           <button className="theme-toggle" onClick={toggleTheme} aria-label="Alternar tema">
             {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
           </button>
-          <a href={enPortada ? AVISAME : 'https://tuboc.shop'} target="_blank" rel="noreferrer" className="btn-buy-nav">
-            {enPortada ? <><BellRing size={18} /> Avísame</> : <><ShoppingBag size={18} /> Comprar</>}
+          <a href={enPortada ? reservar() : 'https://tuboc.shop'} target="_blank" rel="noreferrer" className="btn-buy-nav">
+            <ShoppingBag size={18} /> {enPortada ? 'Reservar mi BOC' : 'Comprar'}
           </a>
           <button
             className="mobile-toggle"

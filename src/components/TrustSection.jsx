@@ -2,6 +2,12 @@ import { motion } from 'framer-motion';
 import { CreditCard, RotateCcw, ShieldCheck, Truck } from 'lucide-react';
 import './TrustSection.css';
 
+const pasos = [
+  { titulo: 'Reservas', texto: 'Escríbenos por WhatsApp con el modelo que quieres.' },
+  { titulo: 'Te confirmamos', texto: 'Precio, fecha estimada de entrega y forma de pago, antes de que pagues.' },
+  { titulo: 'Te llega', texto: 'Despacho a todo Chile.' },
+];
+
 const trustItems = [
   {
     icon: <ShieldCheck size={24} />,
@@ -37,9 +43,20 @@ export default function TrustSection() {
           transition={{ duration: 0.7, ease: 'easeOut' }}
         >
           <div className="trust-heading">
-            <span>Compra con claridad</span>
-            <h2 id="trust-title">Lo esencial antes de elegir BOC.</h2>
+            <span>Preventa</span>
+            <h2 id="trust-title">Reserva tu BOC en 3 pasos.</h2>
           </div>
+
+          <ol className="trust-pasos">
+            {pasos.map((paso) => (
+              <li className="trust-item" key={paso.titulo}>
+                <div>
+                  <h3>{paso.titulo}</h3>
+                  <p>{paso.texto}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
 
           <div className="trust-grid">
             {trustItems.map((item) => (
