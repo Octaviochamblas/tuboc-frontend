@@ -1,6 +1,4 @@
 import Header from './components/Header';
-import HeroSection from './components/HeroSection';
-import VideoIntroSection from './components/VideoIntroSection';
 import ModelosSection from './components/ModelosSection';
 import PocTeaserSection from './components/PocTeaserSection';
 import FAQSection from './components/FAQSection';
@@ -21,13 +19,6 @@ function App() {
     <>
       <Header theme={theme} toggleTheme={toggleTheme} />
       <main>
-        {/* Video y hero comparten un solo fondo continuo: si cada sección
-            pintara su propio gradiente, se verían dos manchas y un corte
-            de color al scrollear. */}
-        <div className="intro-backdrop">
-          <VideoIntroSection />
-          <HeroSection />
-        </div>
         <ModelosSection />
         <PocTeaserSection />
         <TrustSection />

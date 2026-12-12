@@ -13,6 +13,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         manual: resolve(__dirname, 'manual.html'),
         poc: resolve(__dirname, 'poc.html'),
+        campanas: resolve(__dirname, 'campanas.html'),
       },
     },
   },

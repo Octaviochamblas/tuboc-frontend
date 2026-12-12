@@ -6,6 +6,7 @@ import './Header.css';
 const navLinks = [
   { href: '/poc.html', label: 'POC' },
   { href: '/manual.html', label: 'Manual' },
+  { href: '/campanas.html', label: 'Campañas' },
 ];
 
 /* linkBase: '' en el landing (anchors locales, los maneja Lenis).

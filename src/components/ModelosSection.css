@@ -1,18 +1,19 @@
+/* Primera pantalla de la portada: el padding compensa el header fijo. */
 .modelos-section {
-  padding: 90px 0;
-  background: var(--bg);
+  padding: 150px 0 90px;
+  background: radial-gradient(circle at 80% 20%, var(--hero-gradient), transparent 50%), var(--bg);
 }
 
 .modelos-header {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 28px;
 }
 
-.modelos-header h2 {
+.modelos-header h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-size: clamp(2rem, 4vw, 2.8rem);
   font-weight: 900;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .modelos-header p {
@@ -30,7 +31,8 @@
 
 .modelo-item {
   flex: 1 1 260px;
-  max-width: 360px;
+  /* en pantallas bajas la tarjeta se achica para verse entera */
+  max-width: clamp(260px, 36vh, 360px);
   display: flex;
 }
 
@@ -135,8 +137,78 @@
   font-size: 0.9rem;
 }
 
+/* Móvil: las dos lado a lado para elegir sin scroll.
+   La que abre el 3D pasa a ancho completo y sube. */
 @media (max-width: 640px) {
   .modelos-section {
-    padding: 70px 0;
+    padding: 128px 0 70px;
+  }
+
+  .modelos-section .container {
+    padding: 0 16px;
+  }
+
+  .modelos-grid {
+    gap: 12px;
+  }
+
+  .modelo-item {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+
+  .modelo-media {
+    aspect-ratio: 3 / 5;
+  }
+
+  .modelo-item:has(.visor) {
+    flex-basis: 100%;
+    max-width: 420px;
+    order: -1;
+  }
+
+  .modelo-item:has(.visor) .modelo-media {
+    aspect-ratio: 4 / 5;
+  }
+
+  .modelo-nota {
+    font-size: 0.65rem;
+  }
+
+  .modelo-3d {
+    right: 8px;
+    bottom: 8px;
+    padding: 0 12px;
+  }
+
+  /* a media columna el botón dice solo "3D", para no tapar la pipa */
+  .modelo-item:not(:has(.visor)) :is(.modelo-3d svg, .modelo-3d-verbo) {
+    display: none;
+  }
+
+  .modelo-3d {
+    min-width: 44px;
+    justify-content: center;
+  }
+
+  .modelo-info {
+    flex: 1;
+    padding: 14px 10px 16px;
+    gap: 6px;
+  }
+
+  .modelo-coleccion {
+    font-size: 0.6rem;
+    letter-spacing: 0.5px;
+  }
+
+  .modelo-info h3 {
+    font-size: 1.1rem;
+  }
+
+  .modelo-cta {
+    min-height: 44px;
+    margin-top: auto;
+    padding: 0 18px;
   }
 }

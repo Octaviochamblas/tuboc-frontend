@@ -30,7 +30,7 @@ function ModeloCard({ modelo }) {
             aria-label={ver3d ? `Cerrar el 3D de ${modelo.nombre}` : `Ver ${modelo.nombre} en 3D`}
           >
             {ver3d ? <X size={16} aria-hidden="true" /> : <Rotate3d size={16} aria-hidden="true" />}
-            {ver3d ? 'Cerrar 3D' : 'Ver en 3D'}
+            {ver3d ? 'Cerrar 3D' : <span><span className="modelo-3d-verbo">Ver en </span>3D</span>}
           </button>
         )}
       </div>
@@ -59,8 +59,8 @@ export default function ModelosSection() {
     <section className="modelos-section" id="modelos" aria-labelledby="modelos-title">
       <div className="container">
         <div className="modelos-header">
-          <h2 id="modelos-title">Modelos</h2>
-          <p>Elige tu color. La compra se hace en tuboc.shop.</p>
+          <h1 id="modelos-title">Elige tu POC</h1>
+          <p>La compra se hace en tuboc.shop.</p>
         </div>
 
         <ul className="modelos-grid">

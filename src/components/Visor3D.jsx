@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import './Visor3D.css';
 
-/* Pipa giratoria. El fractal cubre la carga y reaparece al moverla. */
+/* Pipa giratoria sobre un fractal en loop: pleno al cargar, atenuado después. */
 export default function Visor3D({ src, alt, fractal, orientacion }) {
   const ref = useRef(null);
   const reduceMotion = useReducedMotion();
