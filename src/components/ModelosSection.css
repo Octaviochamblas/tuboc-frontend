@@ -92,23 +92,6 @@
   font-size: 1.4rem;
 }
 
-/* Sobre el render: colores fijos, y deja pasar el dedo para girar la pipa. */
-.modelo-medidas {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
-  display: flex;
-  flex-direction: column;
-  padding: 6px 10px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--palette-ink) 75%, transparent);
-  color: var(--palette-white);
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.5;
-  pointer-events: none;
-}
-
 .modelo-estado {
   color: var(--text-muted);
   font-size: 0.85rem;
@@ -158,12 +141,6 @@
     flex: 1;
     padding: 14px 10px 16px;
     gap: 6px;
-  }
-
-  .modelo-medidas {
-    left: 6px;
-    bottom: 6px;
-    font-size: 0.65rem;
   }
 
   .modelo-info h3 {

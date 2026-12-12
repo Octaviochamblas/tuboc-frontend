@@ -18,7 +18,8 @@
 
 .visor-fondo,
 .visor-fractal,
-.visor-modelo {
+.visor-modelo,
+.visor-cotas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -79,6 +80,31 @@
 .visor--listo.visor--tocando .visor-modelo {
   filter: drop-shadow(0 0 14px var(--palette-glacier));
   transition: filter 0.3s;
+}
+
+/* Cotas: dejan pasar el dedo; entran cuando la pipa termina de aparecer. */
+.visor-cotas {
+  pointer-events: none;
+  overflow: visible;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px var(--palette-ink));
+}
+
+.visor--listo .visor-cotas {
+  opacity: 1;
+  transition: opacity 0.4s 1s;
+}
+
+.visor-cotas path {
+  fill: none;
+  stroke: var(--palette-white);
+  stroke-width: 1.2;
+}
+
+.visor-cotas text {
+  fill: var(--palette-white);
+  font: 600 0.7rem var(--font-body);
+  text-anchor: middle;
 }
 
 @media (prefers-reduced-motion: reduce) {

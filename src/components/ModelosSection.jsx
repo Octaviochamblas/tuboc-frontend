@@ -16,14 +16,8 @@ function ModeloCard({ modelo }) {
           <source srcSet={modelo.imagen.webp} type="image/webp" />
           <img src={modelo.imagen.jpg} alt={alt} loading="lazy" decoding="async" />
         </picture>
-        {modelo.modelo3d && <Visor3D src={modelo.modelo3d} alt={`${alt}, vista 3D giratoria`} orientacion={modelo.orientacion} />}
+        {modelo.modelo3d && <Visor3D src={modelo.modelo3d} alt={`${alt}, vista 3D giratoria`} orientacion={modelo.orientacion} medidas={modelo.medidas} />}
         {modelo.referencial && <span className="modelo-nota">Imagen referencial</span>}
-        {modelo.medidas && (
-          <p className="modelo-medidas">
-            <span>Largo {modelo.medidas.largo} mm</span>
-            <span>Diámetro {modelo.medidas.diametro} mm</span>
-          </p>
-        )}
       </div>
       <div className="modelo-info">
         <h3>{modelo.nombre}</h3>

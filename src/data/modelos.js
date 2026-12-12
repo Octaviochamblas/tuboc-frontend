@@ -1,8 +1,9 @@
 /* Lista única de modelos. Para sumar uno: dejar sus archivos en
    src/assets/optimized/modelo-<color>.{avif,webp,jpg,glb} y agregar un elemento
    (sin .glb, la tarjeta no ofrece 3D).
-   orientacion: giro para que el .glb quede de pie y de frente.
-   medidas: las del diseño (mm), se muestran sobre el 3D. Sin precios. */
+   orientacion: giro para que el .glb quede de frente. El .glb va parado sobre el
+   eje Y, desde y=0 y en mm (las cotas del visor cuentan con eso).
+   medidas: las del diseño (mm), se dibujan sobre el 3D. Sin precios. */
 const fotos = import.meta.glob('../assets/optimized/modelo-*.{avif,webp,jpg}', { eager: true, import: 'default' });
 const glbs = import.meta.glob('../assets/optimized/modelo-*.glb', { eager: true, query: '?url', import: 'default' });
 
@@ -17,7 +18,7 @@ export const modelos = [
     color: 'Negro',
     medidas: { largo: 130, diametro: 38 },
     ...archivos('modelo-negra'),
-    orientacion: '0deg 90deg 0deg', // este .glb viene acostado
+    orientacion: '0deg 0deg 0deg',
     referencial: true,
   },
   {
