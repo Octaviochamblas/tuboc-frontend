@@ -1,6 +1,5 @@
-/* Primera pantalla de la portada: el padding compensa el header fijo. */
 .modelos-section {
-  padding: 150px 0 90px;
+  padding: 90px 0;
   background: radial-gradient(circle at 80% 20%, var(--hero-gradient), transparent 50%), var(--bg);
 }
 
@@ -9,7 +8,7 @@
   margin-bottom: 28px;
 }
 
-.modelos-header h1 {
+.modelos-header h2 {
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 2.8rem);
   font-weight: 900;
@@ -105,6 +104,11 @@
   color: var(--text-muted);
 }
 
+.modelo-estado {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
 .modelo-cta {
   display: inline-flex;
   align-items: center;
@@ -121,7 +125,7 @@
 /* Móvil: las dos lado a lado para elegir sin scroll. */
 @media (max-width: 640px) {
   .modelos-section {
-    padding: 128px 0 70px;
+    padding: 64px 0;
   }
 
   .modelos-section .container {

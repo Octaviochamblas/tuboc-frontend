@@ -1,0 +1,94 @@
+import { useEffect, useRef, useState } from 'react';
+import { useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
+import { BellRing } from 'lucide-react';
+import { AVISAME } from '../data/avisame';
+import avif from '../assets/optimized/modelo-verde.avif';
+import webp from '../assets/optimized/modelo-verde.webp';
+import jpg from '../assets/optimized/modelo-verde.jpg';
+import { textoEn } from './bocProgreso';
+import './BocTransformacion.css';
+
+function Avisame() {
+  return (
+    <a href={AVISAME} target="_blank" rel="noreferrer" className="boc-avisame">
+      <BellRing size={18} aria-hidden="true" /> Avísame
+    </a>
+  );
+}
+
+/* Portada: al bajar, la POC se abre y queda convertida en BOC. Con "reducir
+   movimiento" o sin WebGL queda una foto fija con el mismo mensaje. */
+export default function BocTransformacion() {
+  const seccion = useRef(null);
+  const canvas = useRef(null);
+  const reduceMotion = useReducedMotion();
+  const [estado, setEstado] = useState('cargando'); // cargando | listo | error
+  const [texto, setTexto] = useState(0);
+  const escena = useRef(null);
+  const fija = reduceMotion || estado === 'error';
+  const { scrollYProgress } = useScroll({ target: seccion, offset: ['start start', 'end end'] });
+
+  useMotionValueEvent(scrollYProgress, 'change', (p) => {
+    setTexto(textoEn(p));
+    escena.current?.poner(p);
+  });
+
+  useEffect(() => {
+    if (reduceMotion) return undefined;
+    let cancelado = false;
+    import('./bocEscena')
+      .then(({ crearEscena }) => crearEscena(canvas.current))
+      .then((nueva) => {
+        if (cancelado) return nueva.liberar();
+        escena.current = nueva;
+        nueva.poner(scrollYProgress.get());
+        setTexto(textoEn(scrollYProgress.get()));
+        return setEstado('listo');
+      })
+      .catch(() => !cancelado && setEstado('error'));
+    return () => {
+      cancelado = true;
+      escena.current?.liberar();
+      escena.current = null;
+    };
+  }, [reduceMotion, scrollYProgress]);
+
+  if (fija) {
+    return (
+      <section className="boc boc--fija" id="boc" aria-labelledby="boc-title">
+        <span className="boc-kicker">Nuevo · Próximamente</span>
+        <h1 id="boc-title">BOC. Ahora con hielo.</h1>
+        <p>La POC, con la boca abierta.</p>
+        <picture>
+          <source srcSet={avif} type="image/avif" />
+          <source srcSet={webp} type="image/webp" />
+          <img src={jpg} alt="BOC Verde, bong portátil con la boca superior abierta. Imagen referencial" />
+        </picture>
+        <Avisame />
+      </section>
+    );
+  }
+
+  return (
+    <section className="boc" id="boc" ref={seccion} aria-labelledby="boc-title">
+      <div className={`boc-escenario${estado === 'listo' ? ' boc--listo' : ''}`}>
+        <canvas ref={canvas} role="img" aria-label="La pipa POC se abre y se transforma en el bong BOC, que recibe hielo por arriba" />
+
+        <div className={`boc-texto${texto === 0 ? ' activo' : ''}`}>
+          <span className="boc-kicker">Nuevo · Próximamente</span>
+          <p className="boc-frase">¿Conoces la POC?</p>
+          <span className="boc-pista">Desliza para abrirla</span>
+        </div>
+        <div className={`boc-texto${texto === 1 ? ' activo' : ''}`}>
+          <p className="boc-frase">La abrimos.</p>
+        </div>
+        <div className={`boc-texto${texto === 2 ? ' activo' : ''}`}>
+          <h1 id="boc-title">BOC. Ahora con hielo.</h1>
+          <Avisame />
+        </div>
+
+        {estado !== 'listo' && <span className="boc-cargando" role="status">Cargando 3D…</span>}
+      </div>
+    </section>
+  );
+}

@@ -2,10 +2,21 @@ import { ArrowRight } from 'lucide-react';
 import heroAvif from '../assets/optimized/poc-hero-1.avif';
 import heroWebp from '../assets/optimized/poc-hero-1.webp';
 import heroJpg from '../assets/optimized/poc-hero-1.jpg';
+import bocAvif from '../assets/optimized/modelo-verde.avif';
+import bocWebp from '../assets/optimized/modelo-verde.webp';
+import bocJpg from '../assets/optimized/modelo-verde.jpg';
 import './CampanasSection.css';
 
 /* Una entrada por campaña guardada. */
 const campanas = [
+  {
+    nombre: 'BOC',
+    etiqueta: 'Próximamente',
+    resumen: 'El bong portátil al que puedes ponerle hielo.',
+    enlace: '/',
+    imagen: { avif: bocAvif, webp: bocWebp, jpg: bocJpg },
+    alt: 'BOC Verde de TUBOC, imagen referencial',
+  },
   {
     nombre: 'POC',
     etiqueta: 'Primera edición limitada',

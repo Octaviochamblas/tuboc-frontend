@@ -1,4 +1,5 @@
 import Header from './components/Header';
+import BocTransformacion from './components/BocTransformacion';
 import ModelosSection from './components/ModelosSection';
 import PocTeaserSection from './components/PocTeaserSection';
 import FAQSection from './components/FAQSection';
@@ -19,11 +20,13 @@ function App() {
     <>
       <Header theme={theme} toggleTheme={toggleTheme} />
       <main>
+        <BocTransformacion />
         <ModelosSection />
+        {/* La POC sigue disponible. */}
         <PocTeaserSection />
+        <CTASection />
         <TrustSection />
         <FAQSection />
-        <CTASection />
       </main>
       <Footer />
       <WhatsAppButton />

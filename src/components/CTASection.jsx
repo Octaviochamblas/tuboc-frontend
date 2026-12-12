@@ -35,7 +35,7 @@ export default function CTASection() {
             viewport={{ once: false, margin: "-100px" }}
             transition={{ duration: 0.6 }}
           >
-            <h2>Cómpralo ahora</h2>
+            <h2>La POC sigue disponible</h2>
             <p>Pipa POC: Disponibilidad limitada de lanzamiento. Diseño portátil, discreto y compacto en vidrio azul oscuro. Incluye carcasa protectora y pertenece a la primera edición limitada.</p>
             
             <a

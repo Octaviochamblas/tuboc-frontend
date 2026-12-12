@@ -13,23 +13,21 @@ const archivos = (base) => ({
 
 export const modelos = [
   {
-    nombre: 'Poc Negra',
+    nombre: 'BOC Negra',
     coleccion: 'Colección Carbón',
     color: 'Negro',
     medidas: null,
     ...archivos('modelo-negra'),
     orientacion: '0deg 90deg 0deg', // este .glb viene acostado
     referencial: true,
-    enlace: 'https://tuboc.shop/products/poc-negra',
   },
   {
-    nombre: 'Poc Verde',
+    nombre: 'BOC Verde',
     coleccion: 'Colección Esmeralda',
     color: 'Verde',
     medidas: null,
     ...archivos('modelo-verde'),
     orientacion: '0deg 0deg -25deg', // de frente la U del tubo se ve de canto
     referencial: true,
-    enlace: 'https://tuboc.shop/products/poc-verde',
   },
 ];

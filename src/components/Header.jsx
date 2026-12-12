@@ -26,7 +26,7 @@ export default function Header({ theme, toggleTheme, linkBase = '' }) {
   return (
     <header className={`header ${isScrolled ? 'scrolled' : ''} ${mobileMenuOpen ? 'menu-open' : ''}`}>
       <div className="top-bar">
-        <span>Primera edición limitada en vidrio azul profundo</span>
+        <span>Nuevo: BOC, ahora con hielo · Próximamente</span>
       </div>
       <div className="container header-container">
         <a href={linkBase || '#'} className="logo" onClick={() => setMobileMenuOpen(false)}>

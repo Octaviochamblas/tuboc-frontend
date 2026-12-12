@@ -1,11 +1,12 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { BellRing } from 'lucide-react';
 import { modelos } from '../data/modelos';
+import { AVISAME } from '../data/avisame';
 import Visor3D from './Visor3D';
 import './ModelosSection.css';
 
 function ModeloCard({ modelo }) {
-  const alt = `${modelo.nombre}, pipa de agua portátil color ${modelo.color.toLowerCase()}`;
+  const alt = `${modelo.nombre}, bong portátil color ${modelo.color.toLowerCase()}`;
 
   return (
     <article className="glass-card modelo-card">
@@ -22,14 +23,15 @@ function ModeloCard({ modelo }) {
         <span className="modelo-coleccion">{modelo.coleccion}</span>
         <h3>{modelo.nombre}</h3>
         {modelo.medidas && <p className="modelo-medidas">{modelo.medidas}</p>}
+        <span className="modelo-estado">Próximamente</span>
         <a
-          href={modelo.enlace}
+          href={AVISAME}
           target="_blank"
           rel="noreferrer"
           className="modelo-cta"
-          aria-label={`Comprar ${modelo.nombre} en tuboc.shop`}
+          aria-label={`Avísame cuando salga ${modelo.nombre}, por WhatsApp`}
         >
-          Comprar <ArrowRight size={16} aria-hidden="true" />
+          Avísame <BellRing size={16} aria-hidden="true" />
         </a>
       </div>
     </article>
@@ -43,14 +45,14 @@ export default function ModelosSection() {
     <section className="modelos-section" id="modelos" aria-labelledby="modelos-title">
       <div className="container">
         <div className="modelos-header">
-          <h1 id="modelos-title">Elige tu POC</h1>
-          <p>La compra se hace en tuboc.shop.</p>
+          <h2 id="modelos-title">Los primeros BOC</h2>
+          <p>Boca abierta, para ponerle hielo.</p>
         </div>
 
         <ul className="modelos-grid">
           {modelos.map((modelo, index) => (
             <motion.li
-              key={modelo.enlace}
+              key={modelo.nombre}
               className="modelo-item"
               initial={reduceMotion ? false : { opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
