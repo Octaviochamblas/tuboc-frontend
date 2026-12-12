@@ -145,13 +145,14 @@ export async function crearEscena(canvas) {
     pipa.rotation.y = 0.35 - 0.8 * p;
 
     // Alto que entra en cuadro (mm): deja aire para el texto y la barra de abajo.
-    const alto = mezcla(mezcla(175, 350, separar), 200, boca);
+    const apertura = 1 - limitar(p / 0.15); // el título largo del comienzo ocupa más
+    const alto = mezcla(mezcla(175, 350, separar), 200, boca) + 45 * apertura;
     const centro = mezcla(mezcla(47.5, 86, separar), 66, boca);
     const elevacion = mezcla(0.08, 0.6, boca);
     // En pantallas angostas también tiene que caber el ancho.
     const d = Math.max(alto, 70 / camara.aspect) / 2 / Math.tan(THREE.MathUtils.degToRad(camara.fov / 2));
     camara.position.set(0, centro + d * Math.sin(elevacion), d * Math.cos(elevacion));
-    camara.lookAt(0, centro + alto * 0.05, 0); // baja la pipa: el texto va arriba
+    camara.lookAt(0, centro + alto * (0.05 + 0.08 * apertura), 0); // baja la pipa: el texto va arriba
 
     renderer.render(escena, camara);
   };

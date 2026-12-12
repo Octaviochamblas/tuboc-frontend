@@ -57,8 +57,8 @@ export default function BocTransformacion() {
     return (
       <section className="boc boc--fija" id="boc" aria-labelledby="boc-title">
         <span className="boc-kicker">Nuevo · Próximamente</span>
-        <h1 id="boc-title">BOC. Ahora con hielo.</h1>
-        <p>La POC, con la boca abierta.</p>
+        <h1 id="boc-title">¿Conoces el nuevo modelo de pipa BOC?</h1>
+        <p>La POC, con la boca abierta: ahora con hielo.</p>
         <picture>
           <source srcSet={avif} type="image/avif" />
           <source srcSet={webp} type="image/webp" />
@@ -76,7 +76,7 @@ export default function BocTransformacion() {
 
         <div className={`boc-texto${texto === 0 ? ' activo' : ''}`}>
           <span className="boc-kicker">Nuevo · Próximamente</span>
-          <p className="boc-frase">¿Conoces la POC?</p>
+          <p className="boc-frase">¿Conoces el nuevo modelo de pipa BOC?</p>
           <span className="boc-pista">Desliza para abrirla</span>
         </div>
         <div className={`boc-texto${texto === 1 ? ' activo' : ''}`}>
