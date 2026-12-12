@@ -1,7 +1,7 @@
 // Ajusta el vidrio del .glb verde para el visor web. Del vidrio central solo se
 // dibuja la pared de atrás: el tubo (opaco) queda negro y el verde limón detrás.
 // Para regenerar el modelo:
-//   npx @gltf-transform/cli optimize <editor-de-video>/public/tecnico/pipa_2.glb src/assets/optimized/modelo-verde.glb --compress quantize --texture-compress false --palette false --join false --flatten false --instance false
+//   npx @gltf-transform/cli optimize <editor-de-video>/public/tecnico/pipa_2.glb src/assets/optimized/modelo-verde.glb --compress quantize --texture-compress false --palette false --join false --flatten false --instance false --simplify false
 //   node scripts/vidrio-verde.cjs src/assets/optimized/modelo-verde.glb
 /* global require, process, Buffer */
 const fs = require('fs');
