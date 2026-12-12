@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import fractalMp4 from '../assets/optimized/transicion-fractal.mp4';
 import './Visor3D.css';
 
-/* Pipa giratoria. El túnel fractal cubre la carga y reaparece al moverla. */
-export default function Visor3D({ src, alt }) {
+/* Pipa giratoria. El fractal cubre la carga y reaparece al moverla. */
+export default function Visor3D({ src, alt, fractal, orientacion }) {
   const ref = useRef(null);
   const reduceMotion = useReducedMotion();
   const [estado, setEstado] = useState('cargando'); // cargando | listo | error
@@ -44,16 +43,15 @@ export default function Visor3D({ src, alt }) {
   return (
     <div className={`visor visor--${estado}${moviendo ? ' visor--moviendo' : ''}`} data-lenis-prevent>
       {!reduceMotion && (
-        <video className="visor-fractal" src={fractalMp4} autoPlay muted loop playsInline aria-hidden="true" />
+        <video className="visor-fractal" src={fractal} autoPlay muted loop playsInline aria-hidden="true" />
       )}
-      {/* El .glb viene acostado sobre el eje Z: orientation lo para de frente. */}
       <model-viewer
         ref={ref}
         class="visor-modelo"
         src={src}
         alt={alt}
         camera-controls=""
-        orientation="0deg 90deg 0deg"
+        orientation={orientacion}
         camera-orbit="0deg 85deg 160%"
         max-camera-orbit="Infinity 157.5deg 200%"
         exposure="1.1"

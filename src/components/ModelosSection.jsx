@@ -2,11 +2,13 @@ import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Rotate3d, X } from 'lucide-react';
 import { modelos } from '../data/modelos';
+import { siguienteFractal } from '../data/fractales';
 import Visor3D from './Visor3D';
 import './ModelosSection.css';
 
 function ModeloCard({ modelo }) {
-  const [ver3d, setVer3d] = useState(false);
+  const [fractal, setFractal] = useState(null); // con fractal = 3D abierto
+  const ver3d = fractal !== null;
   const alt = `${modelo.nombre}, pipa de agua portátil color ${modelo.color.toLowerCase()}`;
 
   return (
@@ -17,13 +19,13 @@ function ModeloCard({ modelo }) {
           <source srcSet={modelo.imagen.webp} type="image/webp" />
           <img src={modelo.imagen.jpg} alt={alt} loading="lazy" decoding="async" />
         </picture>
-        {ver3d && <Visor3D src={modelo.modelo3d} alt={`${alt}, vista 3D giratoria`} />}
+        {ver3d && <Visor3D src={modelo.modelo3d} alt={`${alt}, vista 3D giratoria`} fractal={fractal} orientacion={modelo.orientacion} />}
         {modelo.referencial && <span className="modelo-nota">Imagen referencial</span>}
         {modelo.modelo3d && (
           <button
             type="button"
             className="modelo-3d"
-            onClick={() => setVer3d(!ver3d)}
+            onClick={() => setFractal(ver3d ? null : siguienteFractal())}
             aria-pressed={ver3d}
             aria-label={ver3d ? `Cerrar el 3D de ${modelo.nombre}` : `Ver ${modelo.nombre} en 3D`}
           >
