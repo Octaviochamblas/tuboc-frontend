@@ -70,7 +70,7 @@ export default function BocTransformacion() {
       <section className="boc boc--fija" id="boc" aria-labelledby="boc-title">
         <span className="boc-kicker">Nuevo · Próximamente</span>
         <h1 id="boc-title">¿Conoces el nuevo modelo de pipa BOC?</h1>
-        <p>La POC, con la boca abierta: ahora con hielo.</p>
+        <p>Boca abierta: ahora con hielo.</p>
         <picture>
           <source srcSet={avif} type="image/avif" />
           <source srcSet={webp} type="image/webp" />
@@ -84,7 +84,7 @@ export default function BocTransformacion() {
   return (
     <section className="boc" id="boc" ref={seccion} aria-labelledby="boc-title">
       <div className={`boc-escenario${estado === 'listo' ? ' boc--listo' : ''}`}>
-        <canvas ref={canvas} role="img" aria-label="La pipa POC se abre y se transforma en el bong BOC, que recibe hielo por arriba" />
+        <canvas ref={canvas} role="img" aria-label="La pipa se abre, cambia de color y queda convertida en el bong BOC, que recibe hielo por arriba" />
 
         <div className={`boc-texto${texto === 0 ? ' activo' : ''}`}>
           <span className="boc-kicker">Nuevo · Próximamente</span>

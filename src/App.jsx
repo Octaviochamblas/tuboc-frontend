@@ -1,9 +1,7 @@
 import Header from './components/Header';
 import BocTransformacion from './components/BocTransformacion';
 import ModelosSection from './components/ModelosSection';
-import PocTeaserSection from './components/PocTeaserSection';
 import FAQSection from './components/FAQSection';
-import CTASection from './components/CTASection';
 import TrustSection from './components/TrustSection';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
@@ -22,9 +20,6 @@ function App() {
       <main>
         <BocTransformacion />
         <ModelosSection />
-        {/* La POC sigue disponible. */}
-        <PocTeaserSection />
-        <CTASection />
         <TrustSection />
         <FAQSection />
       </main>

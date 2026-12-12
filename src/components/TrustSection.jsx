@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { CreditCard, RotateCcw, ShieldCheck, Truck } from 'lucide-react';
-import DynamicCTA from './DynamicCTA';
 import './TrustSection.css';
 
 const trustItems = [
@@ -39,7 +38,7 @@ export default function TrustSection() {
         >
           <div className="trust-heading">
             <span>Compra con claridad</span>
-            <h2 id="trust-title">Lo esencial antes de elegir POC.</h2>
+            <h2 id="trust-title">Lo esencial antes de elegir BOC.</h2>
           </div>
 
           <div className="trust-grid">
@@ -53,8 +52,6 @@ export default function TrustSection() {
               </article>
             ))}
           </div>
-
-          <DynamicCTA text="Consigue tu POC ahora" />
         </motion.div>
       </div>
     </section>

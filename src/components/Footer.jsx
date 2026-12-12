@@ -13,11 +13,15 @@ export default function Footer({ linkBase = '' }) {
           </div>
           <div className="footer-links">
             <a href={`${linkBase}#modelos`}>Modelos</a>
-            <a href="/poc.html#carcasa">Carcasa</a>
-            <a href="/poc.html#portabilidad">Portabilidad</a>
-            <a href="/poc.html#beneficios">Beneficios</a>
+            {linkBase && (
+              <>
+                <a href="/poc.html#carcasa">Carcasa</a>
+                <a href="/poc.html#portabilidad">Portabilidad</a>
+                <a href="/poc.html#beneficios">Beneficios</a>
+              </>
+            )}
             <a href={`${linkBase}#faq`}>Preguntas</a>
-            <a href="/manual.html">Manual de uso</a>
+            {linkBase && <a href="/manual.html">Manual de uso</a>}
             <a href="/campanas.html">Historial de campañas</a>
             <a href="https://wa.me/56976141490" target="_blank" rel="noreferrer">Contacto</a>
           </div>

@@ -5,13 +5,11 @@ import './FAQSection.css';
 
 const faqs = [
   { question: '¿Qué es TUBOC?', answer: 'Somos una empresa dedicada a la creación de pipas de agua orientadas a la portabilidad y discreción.' },
-  { question: '¿Qué es POC?', answer: 'Es el nuevo modelo de pipas de agua portátiles.' },
-  { question: '¿Qué es BOC?', answer: 'Es el nuevo modelo: a diferencia de POC, tiene la boca superior abierta y puedes ponerle hielo. Estará disponible próximamente.' },
+  { question: '¿Qué es BOC?', answer: 'Es el nuevo modelo de pipa de agua portátil de TUBOC, con la boca superior abierta para ponerle hielo. Estará disponible próximamente.' },
   { question: '¿Incluye envase?', answer: 'Sí. Cada pieza incluye una carcasa protectora personalizada, diseñada para facilitar el guardado, el transporte y la conservación del producto.' },
-  { question: '¿Cómo se compra?', answer: 'Puedes comprar en línea en nuestra tienda, tuboc.shop. Elige tu modelo y completa la compra allí.' },
+  { question: '¿Cómo se compra?', answer: 'BOC estará disponible próximamente. Toca «Avísame» para escribirnos por WhatsApp y enterarte cuando salga.' },
   { question: '¿Hacen envíos a regiones?', answer: 'Sí. Realizamos envíos a todo Chile, coordinando el despacho según la ciudad de destino y la disponibilidad vigente al momento de la compra. El costo de despacho será informado al momento de coordinar la compra.' },
   { question: '¿Cuánto demora el despacho?', answer: 'El despacho se gestiona al día siguiente de confirmada la compra. Los plazos finales de entrega dependerán de la ciudad de destino y del servicio de transporte utilizado.' },
-  { question: '¿Qué incluye la compra?', answer: 'La compra incluye una pipa de agua portátil de vidrio borosilicato azul oscuro y una carcasa protectora personalizada para su guardado y transporte.' },
   { question: '¿Qué pasa si llega dañado?', answer: 'Si el producto llega dañado durante el transporte, realizaremos la reposición correspondiente previa revisión de fotografías del empaque y de la pieza recibida.' },
   { question: '¿Cómo se paga?', answer: 'El pago puede realizarse mediante transferencia bancaria o compra directa, según la modalidad disponible al momento de concretar el pedido.' },
   { question: '¿Es para mayores de 18 años?', answer: 'Sí. Los productos TUBOC son de venta exclusiva para mayores de 18 años y están dirigidos únicamente a personas adultas.' },
@@ -30,7 +28,7 @@ export default function FAQSection() {
       <div className="container">
         <div className="faq-header">
           <h2>Preguntas <span>frecuentes</span></h2>
-          <p style={{ color: 'var(--text-muted)', marginTop: '16px' }}>
+          <p style={{ color: 'var(--faq-text)', marginTop: '16px' }}>
             Resolvemos las dudas principales sobre compra, despacho, cuidado y condiciones de adquisición de TUBOC.
           </p>
         </div>
