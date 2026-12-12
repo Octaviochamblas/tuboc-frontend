@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { CreditCard, RotateCcw, ShieldCheck, Truck } from 'lucide-react';
+import { CreditCard, ShieldCheck, Truck } from 'lucide-react';
 import './TrustSection.css';
 
 const pasos = [
@@ -23,11 +23,6 @@ const trustItems = [
     icon: <CreditCard size={24} />,
     title: 'Pago coordinado',
     detail: 'Transferencia bancaria o compra directa según modalidad disponible.',
-  },
-  {
-    icon: <RotateCcw size={24} />,
-    title: 'Reposición',
-    detail: 'Si llega dañado en transporte, se revisa con fotografías del empaque y pieza.',
   },
 ];
 

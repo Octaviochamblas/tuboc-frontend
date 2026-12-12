@@ -3,4 +3,4 @@
 export const reservar = (modelo = 'BOC') =>
   `https://wa.me/56976141490?text=${encodeURIComponent(`Quiero reservar el ${modelo}`)}`;
 
-export const GARANTIAS = 'Envíos a todo Chile · Se repone si llega dañado · +18';
+export const GARANTIAS = 'Envíos a todo Chile · +18';

@@ -12,7 +12,6 @@ const faqs = [
   { question: '¿Qué incluye?', answer: 'Tu BOC de vidrio borosilicato y una carcasa protectora para guardarlo y transportarlo.' },
   { question: '¿Se le puede poner hielo?', answer: 'Sí, por la boca superior, que va abierta.' },
   { question: '¿Hacen envíos a regiones?', answer: 'Sí. Realizamos envíos a todo Chile. El costo de despacho se informa al coordinar la compra.' },
-  { question: '¿Qué pasa si llega dañado?', answer: 'Si el producto llega dañado durante el transporte, realizaremos la reposición correspondiente previa revisión de fotografías del empaque y de la pieza recibida.' },
   { question: '¿Es para mayores de 18 años?', answer: 'Sí. Los productos TUBOC son de venta exclusiva para mayores de 18 años y están dirigidos únicamente a personas adultas.' },
 ];
 
