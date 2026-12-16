@@ -129,9 +129,9 @@ export function CierreBoc() {
           <img src={hieloWebp} alt="BOC Esmeralda con hielo en la boca superior. Imagen referencial" width="238" height="624" loading="lazy" decoding="async" />
         </picture>
         <h2 id="cierre-title">Tu BOC, con hielo.</h2>
-        <p>En preventa. Elige Carbono o Esmeralda.</p>
+        <p>Ya disponible. Elige Carbono o Esmeralda.</p>
         <a href={reservar()} target="_blank" rel="noreferrer" className="boc-reservar">
-          <ShoppingBag size={18} aria-hidden="true" /> Reservar mi BOC
+          <ShoppingBag size={18} aria-hidden="true" /> Comprar ahora
         </a>
         <span className="boc-garantias">{GARANTIAS}</span>
       </div>

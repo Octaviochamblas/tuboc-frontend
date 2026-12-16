@@ -11,7 +11,7 @@ import './CampanasSection.css';
 const campanas = [
   {
     nombre: 'BOC',
-    etiqueta: 'En preventa',
+    etiqueta: 'Ya disponible',
     resumen: 'El bong portátil al que puedes ponerle hielo.',
     enlace: '/',
     imagen: { avif: bocAvif, webp: bocWebp, jpg: bocJpg },

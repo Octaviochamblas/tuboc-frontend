@@ -11,7 +11,7 @@ import './BocTransformacion.css';
 function Reservar() {
   return (
     <a href={reservar()} target="_blank" rel="noreferrer" className="boc-reservar">
-      <ShoppingBag size={18} aria-hidden="true" /> Reservar mi BOC
+      <ShoppingBag size={18} aria-hidden="true" /> Comprar ahora
     </a>
   );
 }
@@ -68,7 +68,7 @@ export default function BocTransformacion() {
   if (fija) {
     return (
       <section className="boc boc--fija" id="boc" aria-labelledby="boc-title">
-        <span className="boc-kicker">Preventa abierta</span>
+        <span className="boc-kicker">Ya disponible</span>
         <h1 id="boc-title">¿Conoces el nuevo modelo de pipa BOC?</h1>
         <p>La pipa de bolsillo a la que le pones hielo.</p>
         <picture>
@@ -88,7 +88,7 @@ export default function BocTransformacion() {
         <canvas ref={canvas} role="img" aria-label="La pipa se abre, cambia de color y queda convertida en el bong BOC, que recibe hielo por arriba" />
 
         <div className={`boc-texto${texto === 0 ? ' activo' : ''}`}>
-          <span className="boc-kicker">Preventa abierta</span>
+          <span className="boc-kicker">Ya disponible</span>
           <p className="boc-frase">¿Conoces el nuevo modelo de pipa BOC?</p>
           <p>La pipa de bolsillo a la que le pones hielo.</p>
           <Reservar />

@@ -31,7 +31,7 @@ export default function Header({ theme, toggleTheme, linkBase = '' }) {
   return (
     <header className={`header ${isScrolled ? 'scrolled' : ''} ${mobileMenuOpen ? 'menu-open' : ''}`}>
       <div className="top-bar">
-        <span>Preventa abierta: BOC, ahora con hielo</span>
+        <span>Ya salió BOC, ahora con hielo</span>
       </div>
       <div className="container header-container">
         <a href={linkBase || '#'} className="logo" onClick={() => setMobileMenuOpen(false)}>
@@ -54,7 +54,7 @@ export default function Header({ theme, toggleTheme, linkBase = '' }) {
             {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
           </button>
           <a href={enPortada ? reservar() : 'https://tuboc.shop'} target="_blank" rel="noreferrer" className="btn-buy-nav">
-            <ShoppingBag size={18} /> {enPortada ? 'Reservar mi BOC' : 'Comprar'}
+            <ShoppingBag size={18} /> Comprar ahora
           </a>
           <button
             className="mobile-toggle"

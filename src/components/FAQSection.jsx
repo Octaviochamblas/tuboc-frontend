@@ -5,9 +5,9 @@ import './FAQSection.css';
 
 const faqs = [
   { question: '¿Qué es TUBOC?', answer: 'Somos una empresa dedicada a la creación de pipas de agua orientadas a la portabilidad y discreción.' },
-  { question: '¿Qué es BOC?', answer: 'Es el nuevo modelo de pipa de agua portátil de TUBOC, con la boca superior abierta para ponerle hielo. Está en preventa.' },
-  { question: '¿Cómo reservo?', answer: 'Toca «Reservar mi BOC»: vas a tuboc.shop, eliges tu modelo y pagas en línea.' },
-  { question: '¿Cuándo llega?', answer: 'Estamos en preventa: si necesitas la fecha estimada, pregúntanos por WhatsApp antes de comprar. El plazo final depende de la ciudad de destino y del servicio de transporte.' },
+  { question: '¿Qué es BOC?', answer: 'Es el nuevo modelo de pipa de agua portátil de TUBOC, con la boca superior abierta para ponerle hielo. Ya está disponible.' },
+  { question: '¿Cómo compro?', answer: 'Toca «Comprar ahora»: vas a tuboc.shop, eliges tu modelo y pagas en línea.' },
+  { question: '¿Cuándo llega?', answer: 'Si necesitas la fecha estimada, pregúntanos por WhatsApp antes de comprar. El plazo final depende de la ciudad de destino y del servicio de transporte.' },
   { question: '¿Cómo se paga?', answer: 'En línea, en tuboc.shop, al finalizar tu compra.' },
   { question: '¿Qué incluye?', answer: 'Tu BOC de vidrio borosilicato y un estuche con cierre para guardarlo y transportarlo.' },
   { question: '¿Se le puede poner hielo?', answer: 'Sí, por la boca superior, que va abierta.' },

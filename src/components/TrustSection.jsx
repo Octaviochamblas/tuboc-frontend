@@ -38,8 +38,8 @@ export default function TrustSection() {
           transition={{ duration: 0.7, ease: 'easeOut' }}
         >
           <div className="trust-heading">
-            <span>Preventa</span>
-            <h2 id="trust-title">Reserva tu BOC en 3 pasos.</h2>
+            <span>Ya disponible</span>
+            <h2 id="trust-title">Compra tu BOC en 3 pasos.</h2>
           </div>
 
           <ol className="trust-pasos">

@@ -22,15 +22,15 @@ function ModeloCard({ modelo }) {
       </div>
       <div className="modelo-info">
         <h3>{modelo.nombre}</h3>
-        <span className="modelo-estado">En preventa</span>
+        <span className="modelo-estado">Ya disponible</span>
         <a
           href={reservar(modelo.nombre)}
           target="_blank"
           rel="noreferrer"
           className="modelo-cta"
-          aria-label={`Reservar el ${modelo.nombre} por WhatsApp`}
+          aria-label={`Comprar ahora el ${modelo.nombre} en tuboc.shop`}
         >
-          <ShoppingBag size={16} aria-hidden="true" /> Reservar el {modelo.nombre.split(' ').at(-1)}
+          <ShoppingBag size={16} aria-hidden="true" /> Comprar ahora
         </a>
       </div>
     </article>

@@ -6,10 +6,10 @@ export default function MobileBuyBar() {
     <div className="mobile-buy-bar">
       <div className="mobile-price">
         <span className="price-label">BOC</span>
-        <strong>En preventa</strong>
+        <strong>Ya disponible</strong>
       </div>
       <a href={reservar()} target="_blank" rel="noreferrer" className="btn-buy-mobile">
-        Reservar
+        Comprar ahora
       </a>
     </div>
   );
